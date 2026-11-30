@@ -157,6 +157,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   agent's transmits so the control plane can never be overtaken.
   `tests/connect_latency.rs` trip-wires both failure shapes: the median against the
   ~200 ms tick quantization, every round against the 1 s retransmit cycle.
+- STUN Binding requests sent while gathering server-reflexive candidates now use a random
+  transaction ID instead of an all-zero one, as RFC 8489 section 5 requires
+  ([rtc#283](https://github.com/webrtc-rs/rtc/issues/283)).
 
 ### Security
 
